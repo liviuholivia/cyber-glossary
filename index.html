@@ -23,6 +23,7 @@
   --radius:18px;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{
   margin:0; background:
@@ -43,7 +44,7 @@ a{color:var(--cyan)}
 }
 .skip:focus{top:0;color:#04202b}
 .wrap{max-width:1180px;margin:0 auto;padding:0 1.1rem}
-header.hero{padding:2.6rem 0 1.4rem;text-align:center}
+header.hero{padding:2.6rem 0 0;text-align:center}
 .hero .shield{width:64px;height:64px;margin:0 auto .9rem;display:block}
 .hero h1{font-size:clamp(2.1rem,6vw,3.3rem);font-weight:800;letter-spacing:-.01em}
 .hero h1 .accent{background:linear-gradient(90deg,var(--cyan),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -52,7 +53,7 @@ header.hero{padding:2.6rem 0 1.4rem;text-align:center}
 .stats li{background:rgba(13,29,54,.85);border:1px solid var(--line);border-radius:999px;padding:.42rem 1rem;font-weight:700;color:var(--muted)}
 .stats b{color:var(--cyan);font-size:1.08em}
 .toolbar{
-  position:sticky;top:0;z-index:20;margin-top:1.4rem;
+  position:sticky;top:.6rem;z-index:20;margin-top:1.4rem;
   background:rgba(8,19,37,.94);backdrop-filter:blur(10px);
   border:1px solid var(--line);border-radius:var(--radius);padding:1rem;
   box-shadow:0 14px 34px rgba(0,0,0,.4);
@@ -77,7 +78,7 @@ select.risk{
   color:var(--muted);font:inherit;font-weight:700;padding:.45rem 1.05rem;cursor:pointer;
 }
 .chip:hover{border-color:var(--cyan);color:var(--text)}
-.chip[aria-pressed="true"]{background:linear-gradient(90deg,#0891b2,#0d9488);border-color:transparent;color:#fff}
+.chip[aria-pressed="true"]{background:linear-gradient(90deg,#0e7490,#0f766e);border-color:transparent;color:#fff}
 .toolbar-foot{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin-top:.85rem}
 #count{color:var(--muted);font-weight:700;margin:0}
 #count b{color:var(--cyan)}
@@ -86,7 +87,9 @@ select.risk{
   color:var(--cyan);font:inherit;font-weight:800;padding:.45rem 1rem;cursor:pointer;margin-inline-start:auto;
 }
 .ghost-btn:hover{border-color:var(--cyan);background:rgba(34,211,238,.08)}
-main{padding:1.6rem 0 .5rem}
+.ghost-btn:disabled{opacity:.45;cursor:not-allowed}
+.ghost-btn:disabled:hover{border-color:var(--line2);background:transparent}
+main{padding:1.6rem 0 .5rem;scroll-margin-top:13rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:1rem;align-items:start}
 .card{
   background:linear-gradient(180deg,var(--card2),var(--card));
@@ -126,7 +129,7 @@ main{padding:1.6rem 0 .5rem}
   padding:2.6rem 1.2rem;color:var(--muted);
 }
 .empty h2{color:var(--text);font-size:1.4rem;margin-bottom:.4rem}
-.empty button{margin-top:1rem}
+.empty button{margin-top:1rem;margin-inline-start:0}
 section.guide{margin:2.6rem 0 0}
 section.guide>h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;text-align:center}
 section.guide>p.sub{text-align:center;color:var(--muted);max-width:40rem;margin:.6rem auto 1.4rem}
@@ -134,7 +137,7 @@ section.guide>p.sub{text-align:center;color:var(--muted);max-width:40rem;margin:
 .rules li{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem 1.2rem}
 .rules .num{
   width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:1.15rem;
-  background:linear-gradient(135deg,#0891b2,#0d9488);color:#fff;margin-bottom:.7rem;
+  background:linear-gradient(135deg,#0e7490,#0f766e);color:#fff;margin-bottom:.7rem;
 }
 .rules h3{font-size:1.14rem;margin-bottom:.35rem}
 .rules p{margin:0;color:var(--muted)}
@@ -153,6 +156,10 @@ footer{margin-top:3rem;border-top:1px solid var(--line);padding:1.6rem 0 2.2rem;
 footer .credit{color:var(--muted);font-weight:700;direction:ltr}
 footer p{margin:.35rem 0;font-size:.95rem}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (max-width:760px){
+  .toolbar{position:static}
+  main{scroll-margin-top:1rem}
+}
 @media (max-width:560px){
   .toolbar{padding:.85rem}
   select.risk{flex:1 1 100%}
@@ -164,9 +171,17 @@ footer p{margin:.35rem 0;font-size:.95rem}
   *{transition:none!important}
 }
 @media print{
-  .toolbar,.expand-btn,.skip{display:none}
+  .toolbar,.expand-btn,.skip,.empty{display:none}
   body{background:#fff;color:#000}
-  .card,.rules li,.steps li{background:#fff;border-color:#999;color:#000}
+  .hero h1 .accent{background:none;color:#000}
+  .hero p.lead,.stats li,section.guide>p.sub,footer,footer .credit{color:#222}
+  .stats li{background:#fff;border-color:#999}
+  .stats b,.cat{color:#075985}
+  .en{color:#444}
+  .badge{background:#fff;color:#000;border-color:#666}
+  .detail h4{color:#065f46}
+  .detail .example{background:#fff;border-color:#999}
+  .card,.rules li,.steps li{background:#fff;border-color:#999;color:#000;break-inside:avoid}
   .short,.detail p,.rules p,.steps p{color:#222}
   .detail{display:block!important}
 }
@@ -187,6 +202,7 @@ footer p{margin:.35rem 0;font-size:.95rem}
     <li><b id="stat-cats">–</b> קטגוריות</li>
     <li>הסבר + דוגמה + הגנה לכל מונח</li>
   </ul>
+</header>
 
   <div class="toolbar" role="search" aria-label="חיפוש וסינון מונחים">
     <div class="search-row">
@@ -210,9 +226,10 @@ footer p{margin:.35rem 0;font-size:.95rem}
       <button type="button" class="ghost-btn" id="toggle-all" aria-expanded="false">פתחו את כל ההסברים</button>
     </div>
   </div>
-</header>
 
 <main id="terms" tabindex="-1" aria-label="רשימת מונחי הסייבר">
+  <h2 class="sr-only">רשימת המונחים</h2>
+  <noscript><div class="empty"><h2>נדרש JavaScript</h2><p>כדי להציג את המונחים, לחפש ולסנן, יש להפעיל JavaScript בדפדפן.</p></div></noscript>
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" hidden>
     <h2>לא נמצאו מונחים</h2>
@@ -697,6 +714,7 @@ var chipsEl = document.getElementById("chips");
 var toggleAllBtn = document.getElementById("toggle-all");
 var activeCat = "";
 var allOpen = false;
+var openSet = {};
 
 var cats = [];
 TERMS.forEach(function(t){ if(cats.indexOf(t[2]) === -1) cats.push(t[2]); });
@@ -721,16 +739,32 @@ function makeChip(label, value){
 chipsEl.appendChild(makeChip("כל הקטגוריות", ""));
 cats.forEach(function(c){ chipsEl.appendChild(makeChip(c, c)); });
 
+var FINALS = {"ך":"כ","ם":"מ","ן":"נ","ף":"פ","ץ":"צ"};
 function norm(s){
-  return (s || "").toLowerCase().replace(/["'׳״\-–—\/()]/g, " ").replace(/\s+/g, " ").trim();
+  return (s || "").toLowerCase()
+    .replace(/[\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4-\u05c7]/g, "")
+    .replace(/[ךםןףץ]/g, function(c){ return FINALS[c]; })
+    .replace(/["'׳״`\-–—\u05be\/()&+.,:;!?]/g, " ")
+    .replace(/\s+/g, " ").trim();
 }
-function matches(t){
-  if(activeCat && t[2] !== activeCat) return false;
-  if(riskEl.value && t[3] !== riskEl.value) return false;
+var HAY_TITLE = TERMS.map(function(t){
+  return norm(t[0] + " " + t[1] + " " + t[2] + " " + t[4]);
+});
+var HAY_FULL = TERMS.map(function(t){
+  return norm(t[5] + " " + t[6] + " " + t[7]);
+});
+/* 1 = match in name/short text, 2 = match only inside the full explanation, 0 = no match */
+function matchTier(t, i){
+  if(activeCat && t[2] !== activeCat) return 0;
+  if(riskEl.value && t[3] !== riskEl.value) return 0;
   var q = norm(qEl.value);
-  if(!q) return true;
-  var hay = norm(t[0] + " " + t[1] + " " + t[2] + " " + t[4]);
-  return q.split(" ").every(function(w){ return hay.indexOf(w) !== -1; });
+  if(!q) return 1;
+  var words = q.split(" ");
+  if(words.every(function(w){ return HAY_TITLE[i].indexOf(w) !== -1; })) return 1;
+  if(words.some(function(w){ return w.length < 2; })) return 0;
+  var all = HAY_TITLE[i] + " " + HAY_FULL[i];
+  if(words.every(function(w){ return all.indexOf(w) !== -1; })) return 2;
+  return 0;
 }
 
 function card(t, i){
@@ -759,32 +793,63 @@ function card(t, i){
   art.querySelector(".d-defense").textContent = t[7];
   var btn = art.querySelector(".expand-btn");
   var detail = art.querySelector(".detail");
+  btn.setAttribute("data-term", t[0]);
+  art.setAttribute("data-idx", i);
   btn.addEventListener("click", function(){
     var open = btn.getAttribute("aria-expanded") === "true";
     setOpen(btn, detail, !open);
+    if(!open) openSet[i] = true; else delete openSet[i];
+    syncToggleAll();
   });
-  if(allOpen) setOpen(btn, detail, true);
+  setOpen(btn, detail, !!(allOpen || openSet[i]));
   return art;
 }
 function setOpen(btn, detail, open){
   btn.setAttribute("aria-expanded", open ? "true" : "false");
   detail.hidden = !open;
-  btn.querySelector(".btn-label").textContent = open ? "סגירת ההסבר" : "הסבר מלא, דוגמה והגנה";
+  var label = open ? "סגירת ההסבר" : "הסבר מלא, דוגמה והגנה";
+  btn.querySelector(".btn-label").textContent = label;
+  btn.setAttribute("aria-label", label + ": " + btn.getAttribute("data-term"));
+}
+function syncToggleAll(){
+  var cards = grid.querySelectorAll(".card");
+  var openCount = 0;
+  Array.prototype.forEach.call(cards, function(art){
+    if(art.querySelector(".expand-btn").getAttribute("aria-expanded") === "true") openCount++;
+  });
+  allOpen = cards.length > 0 && openCount === cards.length;
+  toggleAllBtn.setAttribute("aria-expanded", allOpen ? "true" : "false");
+  toggleAllBtn.textContent = allOpen ? "סגרו את כל ההסברים" : "פתחו את כל ההסברים";
+  toggleAllBtn.disabled = cards.length === 0;
 }
 
 function render(){
-  var list = TERMS.filter(matches);
+  var tier1 = [], tier2 = [];
+  TERMS.forEach(function(t, i){
+    var tier = matchTier(t, i);
+    if(tier === 1) tier1.push(i); else if(tier === 2) tier2.push(i);
+  });
+  var order = tier1.concat(tier2);
+  var shown = order.length;
   grid.innerHTML = "";
-  list.forEach(function(t){ grid.appendChild(card(t, TERMS.indexOf(t))); });
-  emptyEl.hidden = list.length !== 0;
-  grid.hidden = list.length === 0;
-  if(list.length === TERMS.length){
+  order.forEach(function(i){ grid.appendChild(card(TERMS[i], i)); });
+  emptyEl.hidden = shown !== 0;
+  grid.hidden = shown === 0;
+  if(shown === TERMS.length){
     countEl.innerHTML = "מוצגים כל <b>" + TERMS.length + "</b> המונחים";
+  } else if(shown === 1){
+    countEl.innerHTML = "נמצא <b>מונח אחד</b> מתוך " + TERMS.length;
+  } else if(shown === 0){
+    countEl.innerHTML = "לא נמצאו מונחים מתוך " + TERMS.length;
   } else {
-    countEl.innerHTML = "נמצאו <b>" + list.length + "</b> מונחים מתוך " + TERMS.length;
+    countEl.innerHTML = "נמצאו <b>" + shown + "</b> מונחים מתוך " + TERMS.length;
   }
+  syncToggleAll();
 }
 qEl.addEventListener("input", render);
+qEl.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && qEl.value){ qEl.value = ""; render(); }
+});
 riskEl.addEventListener("change", render);
 document.getElementById("clear").addEventListener("click", function(){
   qEl.value = ""; riskEl.value = ""; activeCat = "";
@@ -795,12 +860,13 @@ document.getElementById("clear").addEventListener("click", function(){
   qEl.focus();
 });
 toggleAllBtn.addEventListener("click", function(){
-  allOpen = !allOpen;
-  toggleAllBtn.setAttribute("aria-expanded", allOpen ? "true" : "false");
-  toggleAllBtn.textContent = allOpen ? "סגרו את כל ההסברים" : "פתחו את כל ההסברים";
+  var target = !allOpen;
   Array.prototype.forEach.call(grid.querySelectorAll(".card"), function(art){
-    setOpen(art.querySelector(".expand-btn"), art.querySelector(".detail"), allOpen);
+    setOpen(art.querySelector(".expand-btn"), art.querySelector(".detail"), target);
+    var idx = art.getAttribute("data-idx");
+    if(target) openSet[idx] = true; else delete openSet[idx];
   });
+  syncToggleAll();
 });
 render();
 </script>
