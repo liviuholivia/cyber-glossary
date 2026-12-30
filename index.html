@@ -88,7 +88,9 @@ select.risk option{background:#0d1d36;color:var(--text)}
 .chip:hover{border-color:var(--cyan);color:var(--text)}
 .chip[aria-pressed="true"]{background:linear-gradient(90deg,#0e7490,#0f766e);border-color:transparent;color:#fff}
 .toolbar-foot{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin-top:.85rem}
-#count{color:var(--muted);font-weight:700;margin:0}
+/* Status line, not a heading: subordinate size/weight so it does not
+   read (or scan) as a section title. The number itself stays bold. */
+#count{color:var(--muted);font-weight:600;font-size:.98rem;margin:0}
 #count b{color:var(--cyan)}
 .ghost-btn{
   min-height:44px;border-radius:12px;border:1.5px solid var(--line2);background:transparent;
@@ -137,6 +139,7 @@ main{padding:1.6rem 0 .5rem;scroll-margin-top:13rem}
   padding:2.6rem 1.2rem;color:var(--muted);
 }
 .empty h2{color:var(--text);font-size:1.4rem;margin-bottom:.4rem}
+#js-fallback p{margin:0}
 .empty button{margin-top:1rem;margin-inline-start:0}
 section.guide{margin:2.6rem 0 0}
 section.guide>h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;text-align:center}
@@ -256,7 +259,11 @@ footer p{margin:.35rem 0;font-size:.95rem}
 
 <main id="terms" tabindex="-1" aria-label="רשימת מונחי הסייבר">
   <h2 class="sr-only">רשימת המונחים</h2>
-  <noscript><div class="empty"><h2>נדרש JavaScript</h2><p>כדי להציג את המונחים, לחפש ולסנן, יש להפעיל JavaScript בדפדפן.</p></div></noscript>
+  <!-- No-JS fallback as ordinary content: visible when
+       JavaScript is off, hidden immediately when it is on, and removed
+       from the DOM by the main script after the terms render. -->
+  <div class="empty" id="js-fallback"><p><strong>נדרש JavaScript.</strong> כדי להציג את המונחים, לחפש ולסנן ביניהם, יש להפעיל JavaScript בדפדפן ולרענן את הדף.</p></div>
+  <script>document.getElementById("js-fallback").hidden = true;</script>
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" hidden>
     <h2>לא נמצאו מונחים</h2>
@@ -973,6 +980,10 @@ toggleAllBtn.addEventListener("click", function(){
   syncToggleAll();
 });
 render();
+/* Terms are on screen, so the no-JS fallback leaves the DOM entirely:
+   nothing hidden for assistive technology or scanners to trip over. */
+var jsFallback = document.getElementById("js-fallback");
+if(jsFallback) jsFallback.remove();
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script></body>
 </html>
