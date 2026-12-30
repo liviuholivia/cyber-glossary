@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060d1a">
 <meta name="description" content="מילון סייבר מפורט בעברית: מונחי אבטחת מידע מוסברים בגובה העיניים, עם דוגמה אמיתית, דרכי הגנה ורמת סיכון לכל מונח.">
 <link rel="icon" href="data:,">
 <title>מילון סייבר</title>
@@ -12,6 +13,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
+  /* Fixed dark theme (like the ports guide) — never follows the
+     system light/dark setting, so no white cards on a dark page. */
+  color-scheme:dark;
   --bg:#060d1a; --bg2:#0a1628; --card:#0d1d36; --card2:#102540;
   --line:#1e3a5f; --line2:#2a4d7a;
   --text:#f2f7ff; --muted:#b9cbe4; --muted2:#93aacd;
@@ -24,7 +28,8 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;background:var(--bg);color-scheme:dark;scrollbar-color:#2a4d7a #060d1a}
+::selection{background:#0e7490;color:#fff}
 body{
   margin:0; background:
     radial-gradient(900px 480px at 85% -80px, rgba(34,211,238,.14), transparent 60%),
@@ -71,7 +76,10 @@ header.hero{padding:2.6rem 0 0;text-align:center}
 select.risk{
   min-height:52px;border-radius:14px;border:1.5px solid var(--line2);
   background:#081426;color:var(--text);font:inherit;font-weight:700;padding:.6rem .9rem;cursor:pointer;
+  color-scheme:dark;
 }
+select.risk option{background:#0d1d36;color:var(--text)}
+.search-box input{caret-color:var(--cyan);color-scheme:dark}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.85rem}
 .chip{
   min-height:44px;border-radius:999px;border:1.5px solid var(--line2);background:transparent;
